@@ -1,0 +1,13 @@
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Packaged extension artifacts
+*.crx
+*.pem
+*.zip

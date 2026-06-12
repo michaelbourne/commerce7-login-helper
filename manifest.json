@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Commerce7 lastTenantId Cookie Blocker",
+  "version": "1.0.0",
+  "description": "Blocks the lastTenantId cookie from being set by any *.commerce7.com domain.",
+  "permissions": [
+    "cookies"
+  ],
+  "host_permissions": [
+    "*://*.commerce7.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
