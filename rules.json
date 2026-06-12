@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "url": "https://admin.platform.commerce7.com/login"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://[^.]+\\.admin\\.platform\\.commerce7\\.com/login",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

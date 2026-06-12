@@ -1,15 +1,25 @@
 {
   "manifest_version": 3,
-  "name": "Commerce7 lastTenantId Cookie Blocker",
-  "version": "1.0.0",
-  "description": "Blocks the lastTenantId cookie from being set by any *.commerce7.com domain.",
+  "name": "Commerce7 Login Helper",
+  "version": "1.1.0",
+  "description": "Blocks the lastTenantId cookie on *.commerce7.com and redirects tenant-scoped login pages to the generic Commerce7 login.",
   "permissions": [
-    "cookies"
+    "cookies",
+    "declarativeNetRequest"
   ],
   "host_permissions": [
     "*://*.commerce7.com/*"
   ],
   "background": {
     "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "login_redirect_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
   }
 }

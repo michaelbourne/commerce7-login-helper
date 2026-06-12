@@ -1,10 +1,17 @@
-# Commerce7 lastTenantId Cookie Blocker
+# Commerce7 Login Helper
 
-A minimal Chrome/Edge browser extension with one job: prevent the
-`lastTenantId` cookie from being stored by any `*.commerce7.com` domain
-on this machine.
+A minimal Chrome/Edge browser extension for local use with two jobs:
+
+1. Prevent the `lastTenantId` cookie from being stored by any
+   `*.commerce7.com` domain on this machine.
+2. Redirect tenant-scoped login pages
+   (`https://<tenant>.admin.platform.commerce7.com/login`) to the generic
+   login page (`https://admin.platform.commerce7.com/login`), so logging
+   out of one tenant never traps you on that tenant's login page.
 
 ## How it works
+
+### Cookie blocking
 
 The extension uses the `chrome.cookies` API in a background service worker:
 
@@ -15,6 +22,15 @@ The extension uses the `chrome.cookies` API in a background service worker:
 - **Startup/install sweep** — any pre-existing `lastTenantId` cookies on
   `commerce7.com` domains are removed when the browser starts or the
   extension is installed.
+
+### Login redirect
+
+A `declarativeNetRequest` rule (`rules.json`) matches any top-level
+navigation to `https://<tenant>.admin.platform.commerce7.com/login` and
+redirects it to `https://admin.platform.commerce7.com/login`. The rule
+requires a tenant subdomain before `.admin.`, so the generic login page
+itself never matches and there is no redirect loop. The redirect happens
+at the network level, before the tenant login page loads.
 
 No data is collected, nothing leaves your machine, and no other cookies or
 domains are touched.
@@ -30,6 +46,8 @@ The extension runs silently in the background — there is no popup or icon UI.
 
 ## Verifying it works
 
+**Cookie blocking:**
+
 1. Visit a Commerce7 admin page so the cookie gets set.
 2. Open DevTools → **Application** → **Cookies** → the `commerce7.com` entry.
 3. `lastTenantId` should not persist (it is deleted the moment it appears).
@@ -37,9 +55,17 @@ The extension runs silently in the background — there is no popup or icon UI.
 You can also inspect the extension's service worker console from
 `chrome://extensions` → **Service worker** link — each removal is logged.
 
+**Login redirect:**
+
+1. Log out of a Commerce7 tenant (e.g. visit
+   `https://<tenant>.admin.platform.commerce7.com/logout`).
+2. Instead of landing on that tenant's login page, you should arrive at
+   `https://admin.platform.commerce7.com/login`.
+
 ## Files
 
-| File            | Purpose                                        |
-| --------------- | ---------------------------------------------- |
-| `manifest.json` | Manifest V3 definition and permissions         |
-| `background.js` | Cookie-watching service worker (all the logic) |
+| File            | Purpose                                            |
+| --------------- | -------------------------------------------------- |
+| `manifest.json` | Manifest V3 definition and permissions             |
+| `background.js` | Cookie-watching service worker                     |
+| `rules.json`    | Declarative redirect rule for tenant login pages   |

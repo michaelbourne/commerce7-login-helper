@@ -1,9 +1,10 @@
 /**
- * Commerce7 lastTenantId Cookie Blocker
+ * Commerce7 Login Helper
  *
  * Watches for the "lastTenantId" cookie being set on any *.commerce7.com
  * domain (via HTTP Set-Cookie headers or JavaScript) and removes it
  * immediately. Also sweeps any pre-existing copies on install/startup.
+ * Redirects tenant-scoped login pages to the generic Commerce7 login.
  */
 
 const BLOCKED_COOKIE_NAME = 'lastTenantId';
